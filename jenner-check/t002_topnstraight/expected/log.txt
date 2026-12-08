@@ -1,0 +1,116 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*************************************************/
+5          /* Copyright 2008-2010 SAS Institute Inc.        */
+6          /* Top N report for entire data set              */
+7          /* Use macro variables to customize the data     */
+8          /* source.                                       */
+9          /* DATA - SAS library.member for input data      */
+10         /* REPORT - column to report on                  */
+11         /* MEASURE - column to measure for the report    */
+12         /* MEASUREFORMAT - specify to preserve measure   */
+13         /*  format in the report (currency, for example) */
+14         /* STAT - SUM or MEAN                            */
+15         /* N - The "N" in Top N - how many to show       */
+16         /*************************************************/
+17         %let data=SASHELP.CARS;
+18         %let report=MODEL;
+19         %let measure=INVOICE;
+20         %let measureformat=%str(format=DOLLAR12.2);
+21         %let stat=SUM;
+22         %let n=10;
+23         title "Top Models by Invoice price";
+24         footnote;
+25         /* summarize the data and store */
+26         /* the output in an output data set */
+27         proc means data=&data &stat noprint;
+28         	var &measure;
+29         	class &report;
+30         	output out=summary &stat=&measure /levels;
+31         run;
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+NOTE: PROC MEANS
+NOTE: The data set WORK.SUMMARY has 101 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+32
+33         /* store the value of the measure for ALL rows and
+34         /* the row count into a macro variable for use  */
+35         /* later in the report */
+36         proc sql noprint;
+37         select &measure,_FREQ_ into :overall,:numobs
+38         from summary where _TYPE_=0;
+39         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+40
+41         /* sort the results so that we get the TOP values */
+42         /* rising to the top of the data set */
+43         proc sort data=work.summary out=work.topn;
+44           where _type_>0;
+45           by descending &measure;
+46         run;
+NOTE: PROC SORT data=WORK.SUMMARY
+
+NOTE: There were 100 observations read from the data set WORK.SUMMARY.
+      WHERE _type_>0;
+NOTE: The data set WORK.TOPN has 100 observations and 5 variables.
+NOTE: PROC SORT statement used.
+47
+48         /* Pass through the data and output the first N */
+49         /* values  */
+50         data topn;
+51           length rank 8;
+52           label rank="Rank";
+53           set topn;
+54           by descending &measure;
+55           rank+1;
+56           if rank le &n then output;
+57         run;
+NOTE: DATA WORK.TOPN
+
+
+NOTE: There were 100 observations read from the data set WORK.TOPN.
+NOTE: The data set WORK.TOPN has 10 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58
+59         /* Create a report listing for the top values */
+60         footnote2 "&stat of &measure for ALL values of &report: &overall (&numobs total rows)";
+61         proc report data=topn;
+62         	column rank &report &measure;
+63         	define rank /display;
+64         	define &measure / analysis &measureformat;
+65         run;
+NOTE: PROC REPORT data=WORK.TOPN
+
+
+NOTE: There were 10 observations read from the data set WORK.TOPN.
+NOTE: PROC REPORT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66         quit;
+67
+68         /* Create a simple bar graph for the data to show the rankings */
+69         /* and relative values */
+70         goptions xpixels=600 ypixels=400;
+NOTE: GOPTIONS XPIXELS=600.
+NOTE: GOPTIONS YPIXELS=400.
+71         proc gchart data=topn
+72         ;
+73         	hbar &report /
+74         		sumvar=&measure
+75         		descending
+76         		nozero
+77         		clipref
+78         		frame
+79         		discrete
+80         		type=&stat
+81         ;
+82         run;
+83         quit;
+NOTE: PROC GCHART data=WORK.TOPN
+

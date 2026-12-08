@@ -1,0 +1,16 @@
+                                              Top Models by Invoice price          17:10 Tuesday, December 8, 2026     1
+
+                                                                       Invoice
+                                               Rank  Model name          price
+                                                  1  R680 2dr       $51,187.00
+                                                  2  T668 2dr       $48,219.00
+                                                  3  M471 2dr       $44,590.00
+                                                  4  E754 2dr       $44,210.00
+                                                  5  G643 2dr       $43,093.00
+                                                  6  M631 2dr       $42,674.00
+                                                  7  M791 2dr       $40,763.00
+                                                  8  V557 2dr       $40,369.00
+                                                  9  A962 SUV       $40,171.00
+                                                 10  V913 SUV       $39,327.00
+
+                         SUM of INVOICE for ALL values of MODEL:  2647629 (     100 total rows)
