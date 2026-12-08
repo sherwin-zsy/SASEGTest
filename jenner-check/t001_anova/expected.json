@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-08T17:10:40.278192Z",
+  "_captured_run_id": "r_aca8a266e71a41198e4c3a4d5f66c7a6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA WORK.PAINRELIEF",
+    "NOTE: The data set WORK.PAINRELIEF has 32 observations and 4 variables.",
+    "NOTE: PROC ANOVA data=WORK.PAINRELIEF"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

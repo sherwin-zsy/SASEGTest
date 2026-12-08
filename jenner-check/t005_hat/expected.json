@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-08T17:10:44.566794Z",
+  "_captured_run_id": "r_bc647f4de0384ea7a538ca852ca2e51b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA WORK.HAT",
+    "NOTE: The data set WORK.HAT has 441 observations and 3 variables.",
+    "NOTE: PROC G3D data=WORK.HAT"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

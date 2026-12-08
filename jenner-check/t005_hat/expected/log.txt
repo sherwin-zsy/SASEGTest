@@ -1,0 +1,28 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* DATA step to create the "hat" data */
+5          data hat;
+6          	do x = -5 to 5 by .5;
+7          		do y = -5 to 5 by .5;
+8          			z = sin(sqrt(y*y + x*x));
+9          			output;
+10         		end;
+11         	end;
+12         run;
+NOTE: DATA WORK.HAT
+
+
+NOTE: The data set WORK.HAT has 441 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13
+14         /* The G3D procedure plots the data in */
+15         /* the shape of a cowboy hat           */
+16         proc g3d data=hat;
+17         	plot y*x=z;
+18         run;
+NOTE: PROC G3D data=WORK.HAT
+

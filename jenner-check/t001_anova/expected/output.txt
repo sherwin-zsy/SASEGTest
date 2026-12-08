@@ -1,0 +1,30 @@
+                                       Randomized Complete Block With Two Factors                                      1
+                                                                                   17:10 Tuesday, December 8, 2026
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information        
+
+                                         Class          Levels  Values         
+                                         -----------  --------  ---------------
+                                         PainLevel           8  1 2 3 4 5 6 7 8
+                                         Codeine             2  1 2            
+                                         Acupuncture         2  1 2            
+
+                                         Number of Observations Read        32
+                                         Number of Observations Used        32
+
+                                               Dependent Variable: Relief
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    PainLevel                7          5.5988          0.7998      55.30     <.0001
+                    Codeine                  1          2.3113          2.3113     159.79     <.0001
+                    Acupuncture              1          3.3800          3.3800     233.68     <.0001
+                    Codeine*Acupuncture      1          0.0450          0.0450       3.11     0.0923
+                    Error                   21          0.3037          0.0145
+                    Corrected Total         31         11.6387
+
+                                    R-Square: 0.9739  Root MSE: 0.1203  Mean: 1.1562
+
+

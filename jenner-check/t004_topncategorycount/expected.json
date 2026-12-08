@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-08T17:10:43.655080Z",
+  "_captured_run_id": "r_aa5404841bd743c79e31a986fab16212",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: DATA step view saved: work._tpnview",
+    "NOTE: DATA WORK._TPNVIEW",
+    "NOTE: PROC MEANS",
+    "NOTE: The data set WORK.SUMMARY has 16 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

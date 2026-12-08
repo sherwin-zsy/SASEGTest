@@ -1,0 +1,131 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*************************************************/
+5          /* Copyright 2008-2010 SAS Institute Inc.        */
+6          /* Top N report variation - Count is the measure */
+7          /* Use macro variables to customize the data     */
+8          /* source.                                       */
+9          /* DATA - SAS library.member for input data      */
+10         /* REPORT - column to report on                  */
+11         /* N - The "N" in Top N - how many to show       */
+12         /*************************************************/
+13         %let data=SASHELP.CARS;
+14         %let report=MAKE;
+15         %let n=10;
+16
+17         data work._tpnview / view=work._tpnview;
+18           set &data;
+19           _tpncount=1;
+20           label _tpncount='Count';
+21         run;
+NOTE: SASHELP.CARS is a stand-in: its values are generated, not the documented 2004 model-year data.
+NOTE: DATA step view saved: work._tpnview
+22         title "Automakers with the most Models";
+23         footnote;
+24
+25         /* do not change these for the Count report */
+26         %let data=work._tpnview;
+27         %let measure=_tpncount;
+28         %let stat=SUM;
+29         %let measureformat=;
+30
+31         /* summarize the data and store */
+32         /* the output in an output data set */
+33         proc means data=&data &stat noprint;
+34         	var &measure;
+35         	class &report;
+36         	output out=summary &stat=&measure /levels;
+37         run;
+NOTE: Executing DATA step view: work._tpnview
+NOTE: DATA WORK._TPNVIEW
+
+
+NOTE: There were 100 observations read from the data set SASHELP.CARS.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: The data set WORK.SUMMARY has 7 observations and 5 variables.
+NOTE: PROC MEANS statement used.
+38
+39         /* store the value of the measure for ALL rows and
+40         /* the row count into a macro variable for use  */
+41         /* later in the report */
+42         proc sql noprint;
+43         select &measure,_FREQ_ into :overall,:numobs
+44         from summary where _TYPE_=0;
+45         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+46
+47         /* sort the results so that we get the TOP values */
+48         /* rising to the top of the data set */
+49         proc sort data=work.summary out=work.topn;
+50           where _type_>0;
+51           by descending &measure;
+52         run;
+NOTE: PROC SORT data=WORK.SUMMARY
+
+NOTE: There were 6 observations read from the data set WORK.SUMMARY.
+      WHERE _type_>0;
+NOTE: The data set WORK.TOPN has 6 observations and 5 variables.
+NOTE: PROC SORT statement used.
+53
+54         /* Pass through the data and output the first N */
+55         /* values  */
+56         data topn;
+57           length rank 8;
+58           label rank="Rank";
+59           set topn;
+60           by descending &measure;
+61           rank+1;
+62           if rank le &n then output;
+63         run;
+NOTE: DATA WORK.TOPN
+
+
+NOTE: There were 6 observations read from the data set WORK.TOPN.
+NOTE: The data set WORK.TOPN has 6 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+64
+65         /* Create a report listing for the top values */
+66         footnote2 "&report: Counted &overall values (&numobs total rows)";
+67         proc report data=topn;
+68         	column rank &report &measure;
+69         	define rank /display;
+70         	define &measure / analysis &measureformat;
+71         run;
+NOTE: PROC REPORT data=WORK.TOPN
+
+
+NOTE: There were 6 observations read from the data set WORK.TOPN.
+NOTE: PROC REPORT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72         quit;
+73
+74         /* Create a simple bar graph for the data to show the rankings */
+75         /* and relative values */
+76         goptions xpixels=600 ypixels=400;
+NOTE: GOPTIONS XPIXELS=600.
+NOTE: GOPTIONS YPIXELS=400.
+77         proc gchart data=topn
+78         ;
+79         	hbar &report /
+80         		sumvar=&measure
+81         		descending
+82         		nozero
+83         		clipref
+84         		frame
+85         		discrete
+86         		type=&stat
+87         ;
+88         run;
+89         quit;
+NOTE: PROC GCHART data=WORK.TOPN
+

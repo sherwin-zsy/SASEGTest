@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_topncategorycount",
+  "source_file": "TopNCategoryCount.sas",
+  "source_blob_sha": "ecf415072ce4fef54c30948f5caa780356a5b860",
+  "source_commit": "b3cf1d34cc362aa248c3b3930788a3db7f35a279",
+  "notes": "Original script, unmodified; sashelp/inline data only; obs capped at 100 via autoexec."
+}
